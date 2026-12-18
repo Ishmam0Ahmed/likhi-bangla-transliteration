@@ -1,0 +1,6 @@
+{
+ "vocab": 60000,
+ "bigrams": 486075,
+ "bytes": 3256813,
+ "valid_perplexity": 2554.9
+}

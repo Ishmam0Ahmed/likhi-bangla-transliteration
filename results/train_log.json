@@ -1,0 +1,134 @@
+[
+ {
+  "epoch": 1,
+  "train_loss": 3.3629,
+  "dev_acc_greedy": 0.0016,
+  "seconds": 256.6
+ },
+ {
+  "epoch": 2,
+  "train_loss": 2.2463,
+  "dev_acc_greedy": 0.0353,
+  "seconds": 232.4
+ },
+ {
+  "epoch": 3,
+  "train_loss": 1.801,
+  "dev_acc_greedy": 0.0714,
+  "seconds": 291.6
+ },
+ {
+  "epoch": 4,
+  "train_loss": 1.5475,
+  "dev_acc_greedy": 0.1689,
+  "seconds": 431.2
+ },
+ {
+  "epoch": 5,
+  "train_loss": 1.3729,
+  "dev_acc_greedy": 0.2245,
+  "seconds": 272.4
+ },
+ {
+  "epoch": 6,
+  "train_loss": 1.2771,
+  "dev_acc_greedy": 0.2524,
+  "seconds": 200.1
+ },
+ {
+  "epoch": 7,
+  "train_loss": 1.208,
+  "dev_acc_greedy": 0.2805,
+  "seconds": 200.2
+ },
+ {
+  "epoch": 8,
+  "train_loss": 1.1592,
+  "dev_acc_greedy": 0.2864,
+  "seconds": 189.2
+ },
+ {
+  "epoch": 9,
+  "train_loss": 1.1242,
+  "dev_acc_greedy": 0.3186,
+  "seconds": 189.8
+ },
+ {
+  "epoch": 10,
+  "train_loss": 1.094,
+  "dev_acc_greedy": 0.3325,
+  "seconds": 199.8
+ },
+ {
+  "epoch": 11,
+  "train_loss": 1.071,
+  "dev_acc_greedy": 0.3478,
+  "seconds": 196.7
+ },
+ {
+  "epoch": 12,
+  "train_loss": 1.0491,
+  "dev_acc_greedy": 0.3626,
+  "seconds": 198.9
+ },
+ {
+  "epoch": 13,
+  "train_loss": 1.0336,
+  "dev_acc_greedy": 0.3658,
+  "seconds": 207.1
+ },
+ {
+  "epoch": 14,
+  "train_loss": 1.018,
+  "dev_acc_greedy": 0.3736,
+  "seconds": 194.5
+ },
+ {
+  "epoch": 15,
+  "train_loss": 1.0083,
+  "dev_acc_greedy": 0.3967,
+  "seconds": 190.9
+ },
+ {
+  "epoch": 16,
+  "train_loss": 0.9979,
+  "dev_acc_greedy": 0.4007,
+  "seconds": 190.9
+ },
+ {
+  "epoch": 17,
+  "train_loss": 0.9903,
+  "dev_acc_greedy": 0.4039,
+  "seconds": 193.2
+ },
+ {
+  "epoch": 18,
+  "train_loss": 0.9849,
+  "dev_acc_greedy": 0.4082,
+  "seconds": 192.3
+ },
+ {
+  "epoch": 19,
+  "train_loss": 0.9806,
+  "dev_acc_greedy": 0.4146,
+  "seconds": 193.7
+ },
+ {
+  "epoch": 20,
+  "train_loss": 0.9776,
+  "dev_acc_greedy": 0.413,
+  "seconds": 199.2
+ },
+ {
+  "epoch": 21,
+  "train_loss": 0.9759,
+  "dev_acc_greedy": 0.4155,
+  "seconds": 194.2
+ },
+ {
+  "epoch": 22,
+  "train_loss": 0.9745,
+  "dev_acc_greedy": 0.4152,
+  "seconds": 194.4
+ }
+]
