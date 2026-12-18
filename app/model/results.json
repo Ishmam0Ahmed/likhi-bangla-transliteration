@@ -1,0 +1,59 @@
+{
+ "sentence": [
+  {
+   "name": "rules (Avro-style)",
+   "wer": 0.6266,
+   "cer": 0.2069
+  },
+  {
+   "name": "transformer, no LM",
+   "wer": 0.4122,
+   "cer": 0.1243
+  },
+  {
+   "name": "transformer + unigram LM",
+   "wer": 0.2281,
+   "cer": 0.0843
+  },
+  {
+   "name": "transformer + bigram LM, free beam only",
+   "wer": 0.2226,
+   "cer": 0.0768
+  },
+  {
+   "name": "transformer + bigram LM + vocabulary candidates",
+   "wer": 0.1976,
+   "cer": 0.0726
+  }
+ ],
+ "word": [
+  {
+   "name": "rules (Avro-style)",
+   "acc@1": 0.1166,
+   "cer": 0.3671
+  },
+  {
+   "name": "training-lexicon lookup, rules fallback",
+   "acc@1": 0.1038,
+   "cer": 0.3628
+  },
+  {
+   "name": "transformer, beam 8",
+   "acc@1": 0.4059,
+   "cer": 0.1856,
+   "acc@5": 0.7306
+  },
+  {
+   "name": "transformer + unigram LM",
+   "acc@1": 0.6293,
+   "cer": 0.1255,
+   "acc@5": 0.7832
+  },
+  {
+   "name": "+ vocabulary-constrained candidates",
+   "acc@1": 0.6561,
+   "cer": 0.1228,
+   "acc@5": 0.8717
+  }
+ ]
+}

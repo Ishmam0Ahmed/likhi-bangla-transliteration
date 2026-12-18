@@ -1,0 +1,419 @@
+/* Likhi, by Ishmam Ahmed (https://github.com/Ishmam0Ahmed) */
+
+:root {
+  --paper: #eef1f4;
+  --sheet: #ffffff;
+  --ink: #14213d;
+  --pen: #2b50aa;
+  --muted: #5b6578;
+  --rule: #c9d2de;
+  --wash: #e2e8f2;
+  --sans: "Schibsted Grotesk", system-ui, sans-serif;
+  --bangla: "Tiro Bangla", "Noto Serif Bengali", serif;
+  --measure: 72rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--pen);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 2px;
+}
+
+.top,
+main,
+.foot {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-top: 1.5rem;
+}
+
+.brand {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.brand-bn {
+  font: 400 1.6rem/1 var(--bangla);
+  margin-right: 0.15rem;
+}
+
+.top-links {
+  display: flex;
+  gap: 1.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.top-links a {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.intro {
+  padding: 4.5rem 0 2.25rem;
+  max-width: 46rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-weight: 800;
+  font-size: clamp(2.4rem, 6vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.lede {
+  margin: 0;
+  max-width: 38rem;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+/* The converter hangs from a heavy rule, the way Bangla letters hang from the matra. */
+.desk {
+  background: var(--sheet);
+  border-radius: 0 0 14px 14px;
+  box-shadow: 0 1px 0 var(--rule);
+  margin-bottom: 4.5rem;
+}
+
+.matra {
+  height: 7px;
+  background: var(--ink);
+  border-radius: 2px;
+}
+
+.panes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.pane {
+  padding: 1.5rem 1.75rem 1.25rem;
+  min-width: 0;
+}
+
+.pane-out {
+  border-left: 1px solid var(--rule);
+}
+
+.pane-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pane-label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 0.6rem;
+}
+
+.pane-out .pane-label {
+  font-family: var(--bangla);
+  font-size: 1.1rem;
+  margin-bottom: 0;
+}
+
+textarea {
+  width: 100%;
+  min-height: 11rem;
+  border: 0;
+  resize: vertical;
+  background: transparent;
+  color: var(--ink);
+  font: 400 1.35rem/1.6 var(--sans);
+  padding: 0;
+}
+
+textarea:focus {
+  outline: none;
+}
+
+textarea::placeholder {
+  color: #9aa4b5;
+}
+
+.output {
+  min-height: 11rem;
+  margin-top: 0.6rem;
+  font: 400 1.85rem/1.7 var(--bangla);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.output .w {
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 0 0.04em;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.25em;
+  transition: background-color 120ms;
+}
+
+.output .w:hover,
+.output .w:focus-visible {
+  background: var(--wash);
+}
+
+.output .w.changed {
+  text-decoration-color: var(--pen);
+}
+
+.output .w.open {
+  background: var(--wash);
+}
+
+.hint {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.copy {
+  font: 500 0.9rem var(--sans);
+  color: var(--sheet);
+  background: var(--ink);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.35rem 0.95rem;
+  cursor: pointer;
+}
+
+.copy:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.tries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.tries-label {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-right: 0.2rem;
+}
+
+.try {
+  font: 400 0.9rem var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  cursor: pointer;
+}
+
+.try:hover {
+  border-color: var(--ink);
+}
+
+.status {
+  margin: 0;
+  padding: 0.75rem 1.75rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.pop {
+  position: absolute;
+  z-index: 10;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(20, 33, 61, 0.16);
+  padding: 0.35rem;
+  min-width: 9rem;
+}
+
+.pop button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  border-radius: 6px;
+  padding: 0.25rem 0.7rem;
+  font: 400 1.35rem/1.5 var(--bangla);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.pop button:hover,
+.pop button:focus-visible,
+.pop button[aria-selected="true"] {
+  background: var(--wash);
+}
+
+.pop .pop-roman {
+  font: 400 0.85rem var(--sans);
+  color: var(--muted);
+  padding: 0.2rem 0.7rem 0.3rem;
+}
+
+.how {
+  padding-bottom: 3.5rem;
+}
+
+h2 {
+  font-weight: 800;
+  font-size: 1.9rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.25rem;
+}
+
+.how-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2.5rem 4rem;
+}
+
+.how-text p {
+  margin: 0 0 1rem;
+  max-width: 36rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  text-align: left;
+  color: var(--muted);
+  font-size: 0.92rem;
+  padding-bottom: 0.6rem;
+}
+
+td {
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--rule);
+  vertical-align: middle;
+}
+
+td.name {
+  padding-right: 1rem;
+}
+
+td.bar {
+  width: 38%;
+}
+
+td.bar span {
+  display: block;
+  height: 10px;
+  background: var(--rule);
+  border-radius: 2px;
+}
+
+tr.best td.bar span {
+  background: var(--ink);
+}
+
+tr.best td.name {
+  font-weight: 700;
+}
+
+td.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  width: 4.5rem;
+  font-weight: 500;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
+.foot::before {
+  content: "";
+  display: block;
+  border-top: 1px solid var(--rule);
+  margin-bottom: 1.25rem;
+}
+
+.foot {
+  padding-bottom: 2.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.foot p {
+  margin: 0 0 0.35rem;
+}
+
+@media (max-width: 760px) {
+  .intro {
+    padding-top: 2.75rem;
+  }
+
+  .panes,
+  .how-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pane-out {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  textarea,
+  .output {
+    min-height: 7rem;
+  }
+
+  .pane {
+    padding: 1.25rem;
+  }
+
+  .status {
+    padding: 0.75rem 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

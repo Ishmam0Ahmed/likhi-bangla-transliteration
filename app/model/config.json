@@ -1,0 +1,10 @@
+{
+ "beam": 8,
+ "weights": {
+  "model": 1,
+  "lm": 1.0,
+  "oov": 6,
+  "rescue": 4
+ },
+ "bytes": 5563417
+}

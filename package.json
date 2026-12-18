@@ -1,0 +1,24 @@
+{
+  "name": "likhi-bangla-transliteration",
+  "version": "1.0.0",
+  "description": "Banglish to Bangla transliteration with a neural model and a Bangla language model, running in the browser.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/js/*.test.js",
+    "serve": "python3 -m http.server 8000"
+  },
+  "homepage": "https://ishmam0ahmed.github.io/likhi-bangla-transliteration/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ishmam0Ahmed/likhi-bangla-transliteration.git"
+  },
+  "author": {
+    "name": "Ishmam Ahmed",
+    "url": "https://github.com/Ishmam0Ahmed"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

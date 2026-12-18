@@ -1,0 +1,85 @@
+<!doctype html>
+<!-- Likhi, by Ishmam Ahmed (https://github.com/Ishmam0Ahmed) -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Likhi: Banglish to Bangla in your browser, by Ishmam Ahmed</title>
+  <meta name="description" content="Type Banglish, get Bangla. A neural transliterator with a Bangla language model, running entirely in your browser.">
+  <meta name="author" content="Ishmam Ahmed">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app/css/style.css">
+  <link rel="modulepreload" href="app/js/app.js">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./" aria-label="Likhi home"><span class="brand-bn" lang="bn">লিখি</span> Likhi</a>
+    <nav class="top-links">
+      <span>Made by <a href="https://github.com/Ishmam0Ahmed">Ishmam Ahmed</a></span>
+      <a href="https://github.com/Ishmam0Ahmed/likhi-bangla-transliteration">Source code</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Type Banglish, get Bangla.</h1>
+      <p class="lede">A neural network trained on how real people spell Bangla in Latin letters. It picks the right word from context, and it runs on your device: nothing you type leaves your browser.</p>
+    </section>
+
+    <section class="desk" aria-label="Converter">
+      <div class="matra" aria-hidden="true"></div>
+      <div class="panes">
+        <div class="pane">
+          <label for="input" class="pane-label">Banglish</label>
+          <textarea id="input" spellcheck="false" autocomplete="off" autocapitalize="off" rows="6"
+            placeholder="ami tomake onek bhalobashi"></textarea>
+          <div class="tries" aria-label="Examples">
+            <span class="tries-label">Try</span>
+            <button type="button" class="try">ami tomake onek bhalobashi</button>
+            <button type="button" class="try">ajke brishti hobe mone hoy</button>
+            <button type="button" class="try">amar sonar bangla ami tomay bhalobashi</button>
+            <button type="button" class="try">dhaka bishwobidyaloy er library kothay</button>
+          </div>
+        </div>
+        <div class="pane pane-out">
+          <div class="pane-head">
+            <span class="pane-label">বাংলা</span>
+            <button type="button" id="copy" class="copy" disabled>Copy</button>
+          </div>
+          <div id="output" class="output" lang="bn" aria-live="polite"></div>
+          <p id="hint" class="hint">Click any word to see other spellings.</p>
+        </div>
+      </div>
+      <p id="status" class="status" role="status">Loading the model…</p>
+    </section>
+
+    <section class="how" id="how">
+      <h2>How it works</h2>
+      <div class="how-grid">
+        <div class="how-text">
+          <p>Each Banglish word goes through a small Transformer (2.2 million parameters) that reads it letter by letter and writes Bangla letter by letter. Beam search keeps the eight most likely spellings.</p>
+          <p>A Bangla language model built from 10.8 million words of Wikipedia then scores those spellings in context, and a Viterbi search finds the most likely sentence. On its own, <em>mul</em> comes out as মুল; in <em>khomotar mul kendro</em> the context picks মূল (ক্ষমতার মূল কেন্দ্র, the centre of power).</p>
+          <p>Both models were trained in Python with PyTorch and exported to a compact binary format. The inference engine is about 600 lines of plain JavaScript with no libraries, running in a Web Worker.</p>
+        </div>
+        <div class="how-results">
+          <table id="results">
+            <caption>Held-out test sentences, word error rate (lower is better)</caption>
+            <tbody></tbody>
+          </table>
+          <p class="note">Rules mimic phonetic keyboards such as Avro, which expect a strict spelling scheme. The test words never appear in the training data. Full method and error analysis are in the <a href="https://github.com/Ishmam0Ahmed/likhi-bangla-transliteration#results">README</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Built by <a href="https://github.com/Ishmam0Ahmed">Ishmam Ahmed</a>, Computer Science and Engineering (Data Science), East West University, Dhaka.</p>
+    <p>Trained on the <a href="https://github.com/google-research-datasets/dakshina">Dakshina dataset</a> (Google Research, CC BY-SA 4.0). Code under the MIT License.</p>
+  </footer>
+
+  <div id="pop" class="pop" role="listbox" hidden></div>
+  <script type="module" src="app/js/app.js"></script>
+</body>
+</html>
